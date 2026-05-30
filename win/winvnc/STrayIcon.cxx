@@ -72,7 +72,7 @@ class STrayIcon : public TrayIcon {
 public:
   STrayIcon(STrayIconThread& t) :
     vncConfig("vncconfig.exe", isServiceProcess() ? "-noconsole -service" : "-noconsole"),
-    vncConnect("winvnc4.exe", "-noconsole -connect"), thread(t) {
+    vncConnect("sncvnc.exe", "-noconsole -connect"), thread(t) {
 
     // ***
     SetWindowText(getHandle(), "winvnc::IPC_Interface");

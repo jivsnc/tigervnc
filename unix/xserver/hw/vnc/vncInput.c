@@ -110,21 +110,21 @@ void vncInitInputDevice(void)
 	for (i = 0;i < 256;i++)
 		pressedKeys[i] = NoSymbol;
 
-	ret = AllocDevicePair(serverClient, "TigerVNC",
+	ret = AllocDevicePair(serverClient, "SncVNC",
 	                      &vncPointerDev, &vncKeyboardDev,
 	                      vncPointerProc, vncKeyboardProc,
 			      FALSE);
 
 	if (ret != Success)
-		FatalError("Failed to initialize TigerVNC input devices\n");
+		FatalError("Failed to initialize SncVNC input devices\n");
 
 	if (ActivateDevice(vncPointerDev, TRUE) != Success ||
 	    ActivateDevice(vncKeyboardDev, TRUE) != Success)
-		FatalError("Failed to activate TigerVNC devices\n");
+		FatalError("Failed to activate SncVNC devices\n");
 
 	if (!EnableDevice(vncPointerDev, TRUE) ||
 	    !EnableDevice(vncKeyboardDev, TRUE))
-		FatalError("Failed to activate TigerVNC devices\n");
+		FatalError("Failed to activate SncVNC devices\n");
 
 	vncPrepareInputDevices();
 }

@@ -100,7 +100,7 @@ static const char *about_text()
   // encodings, so we need to make sure we get a fresh string every
   // time.
   snprintf(buffer, sizeof(buffer),
-           _("TigerVNC v%s\n"
+           _("SncVNC v%s\n"
              "Built on: %s\n"
              "Copyright (C) 1999-%d TigerVNC team and many others (see README.rst)\n"
              "See https://www.tigervnc.org for information on TigerVNC."),
@@ -170,7 +170,7 @@ bool should_disconnect()
 
 void about_vncviewer()
 {
-  fl_message_title(_("About TigerVNC"));
+  fl_message_title(_("About SncVNC"));
   fl_message("%s", about_text());
 }
 
@@ -263,7 +263,7 @@ static void CleanupSignalHandler(int sig)
 {
   // CleanupSignalHandler allows C++ object cleanup to happen because it calls
   // exit() rather than the default which is to abort.
-  vlog.info(_("Termination signal %d has been received. TigerVNC will now exit."), sig);
+  vlog.info(_("Termination signal %d has been received. SncVNC will now exit."), sig);
   exit(1);
 }
 
@@ -356,7 +356,7 @@ static void init_fltk()
       char icon_path[PATH_MAX];
       bool exists;
 
-      sprintf(icon_path, "%s/icons/hicolor/%dx%d/apps/tigervnc.png",
+      sprintf(icon_path, "%s/icons/hicolor/%dx%d/apps/sncvnc.png",
               CMAKE_INSTALL_FULL_DATADIR, icon_size, icon_size);
 
       struct stat st;
@@ -388,7 +388,7 @@ static void init_fltk()
   fl_message_hotspot(false);
 
   // Avoid empty titles for popups
-  fl_message_title_default("TigerVNC");
+  fl_message_title_default("SncVNC");
 
   // FLTK exposes these so that we can translate them.
   fl_no     = _("No");
@@ -454,7 +454,7 @@ static void usage(const char *programName)
           "       %s [parameters] [unix socket]\n"
 #endif
           "       %s [parameters] -listen [port]\n"
-          "       %s [parameters] [.tigervnc file]\n"),
+          "       %s [parameters] [.sncvnc file]\n"),
           programName, programName,
 #ifndef WIN32
           programName,
@@ -465,7 +465,7 @@ static void usage(const char *programName)
   fprintf(stderr, _("\n"
           "Options:\n\n"
           "  -display Xdisplay  - Specifies the X display for the viewer window\n"
-          "  -geometry geometry - Initial position of the main TigerVNC window. See the\n"
+          "  -geometry geometry - Initial position of the main SncVNC window. See the\n"
           "                       man page for details.\n"));
 #endif
 
@@ -554,7 +554,7 @@ create_base_dirs()
 #else
   const char *vncdir = strrchr(dir, '\\');
   if (vncdir != nullptr && strcmp(vncdir, "vnc") == 0)
-    vlog.info(_("%%APPDATA%%\\vnc is deprecated, please switch to the %%APPDATA%%\\TigerVNC location."));
+    vlog.info(_("%%APPDATA%%\\vnc is deprecated, please switch to the %%APPDATA%%\\SncVNC location."));
 #endif
 
   if (core::mkdir_p(dir, 0755) == -1) {
@@ -604,7 +604,7 @@ createTunnel(const char *gatewayHost, const char *remoteHost,
   setenv("L", lport, 1);
   if (!cmd)
     cmd = "/usr/bin/ssh -f -L \"$L\":\"$H\":\"$R\" \"$G\" sleep 20";
-  /* Compatibility with TigerVNC's method. */
+  /* Compatibility with SncVNC's method. */
   cmd2 = strdup(cmd);
   while ((percent = strchr(cmd2, '%')) != nullptr)
     *percent = '$';

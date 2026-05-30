@@ -227,7 +227,7 @@ int main(int argc, char** argv)
     }
 
     if (strcmp(argv[i], "-version") == 0) {
-      fprintf(stderr, "vncconfig (TigerVNC) %s\n", PACKAGE_VERSION);
+      fprintf(stderr, "vncconfig (SncVNC) %s\n", PACKAGE_VERSION);
       exit(0);
     }
 

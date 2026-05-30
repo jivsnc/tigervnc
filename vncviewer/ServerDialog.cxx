@@ -58,10 +58,10 @@
 
 static core::LogWriter vlog("ServerDialog");
 
-const char* SERVER_HISTORY="tigervnc.history";
+const char* SERVER_HISTORY="sncvnc.history";
 
 ServerDialog::ServerDialog()
-  : Fl_Window(450, 0, "TigerVNC")
+  : Fl_Window(450, 0, "SncVNC")
 {
   int x, y, x2;
   Fl_Button *button;
@@ -172,8 +172,8 @@ void ServerDialog::handleLoad(Fl_Widget* /*widget*/, void* data)
     dialog->usedDir = core::getuserhomedir();
 
   Fl_File_Chooser* file_chooser = new Fl_File_Chooser(dialog->usedDir.c_str(),
-                                                      _("TigerVNC configuration (*.tigervnc)"),
-                                                      0, _("Select a TigerVNC configuration file"));
+                                                      _("SncVNC configuration (*.sncvnc)"),
+                                                      0, _("Select a SncVNC configuration file"));
   file_chooser->preview(0);
   file_chooser->previewButton->hide();
   file_chooser->show();
@@ -212,8 +212,8 @@ void ServerDialog::handleSaveAs(Fl_Widget* /*widget*/, void* data)
     dialog->usedDir = core::getuserhomedir();
   
   Fl_File_Chooser* file_chooser = new Fl_File_Chooser(dialog->usedDir.c_str(),
-                                                      _("TigerVNC configuration (*.tigervnc)"),
-                                                      2, _("Save the TigerVNC configuration to file"));
+                                                      _("SncVNC configuration (*.sncvnc)"),
+                                                      2, _("Save the SncVNC configuration to file"));
   
   file_chooser->preview(0);
   file_chooser->previewButton->hide();

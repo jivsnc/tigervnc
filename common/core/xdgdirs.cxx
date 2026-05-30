@@ -73,9 +73,9 @@ static const char* getvncdir(bool userDir, const char *xdg_env, const char *xdg_
 
   xdgdir = getenv(xdg_env);
   if (xdgdir != nullptr && xdgdir[0] == '/')
-    snprintf(dir, sizeof(dir), "%s/tigervnc", xdgdir);
+    snprintf(dir, sizeof(dir), "%s/sncvnc", xdgdir);
   else
-    snprintf(dir, sizeof(dir), "%s/%s/tigervnc", homedir, xdg_def);
+    snprintf(dir, sizeof(dir), "%s/%s/sncvnc", homedir, xdg_def);
 
   snprintf(legacy, sizeof(legacy), "%s/.vnc", homedir);
 #else
@@ -98,12 +98,12 @@ static const char* getvncdir(bool userDir, const char *xdg_env, const char *xdg_
   if (ret == FALSE)
     return nullptr;
 
-  if (strlen(dir) + strlen("\\TigerVNC") >= sizeof(dir))
+  if (strlen(dir) + strlen("\\SncVNC") >= sizeof(dir))
     return nullptr;
   if (strlen(legacy) + strlen("\\vnc") >= sizeof(legacy))
     return nullptr;
 
-  strcat(dir, "\\TigerVNC");
+  strcat(dir, "\\SncVNC");
   strcat(legacy, "\\vnc");
 #endif
   return (stat(dir, &st) != 0 && stat(legacy, &st) == 0) ? legacy : dir;

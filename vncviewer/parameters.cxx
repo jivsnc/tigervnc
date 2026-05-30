@@ -215,7 +215,7 @@ core::BoolParameter
               true);
 core::StringParameter
   display("display",
-          "Specifies the X display on which the TigerVNC window "
+          "Specifies the X display on which the SncVNC window "
           "should appear.",
           "");
 #endif
@@ -242,7 +242,7 @@ core::StringParameter
   via("via", "Gateway to tunnel via", "");
 #endif
 
-static const char* IDENTIFIER_STRING = "TigerVNC Configuration file Version 1.0";
+static const char* IDENTIFIER_STRING = "SncVNC Configuration file Version 1.0";
 
 /*
  * We only save the sub set of parameters that can be modified from
@@ -500,7 +500,7 @@ void saveHistoryToRegKey(const std::list<std::string>& serverHistory)
 {
   HKEY hKey;
   LONG res = RegCreateKeyExW(HKEY_CURRENT_USER,
-                             L"Software\\TigerVNC\\vncviewer\\history", 0, nullptr,
+                             L"Software\\SncVNC\\vncviewer\\history", 0, nullptr,
                              REG_OPTION_NON_VOLATILE, KEY_ALL_ACCESS, nullptr,
                              &hKey, nullptr);
 
@@ -534,7 +534,7 @@ static void saveToReg(const char* servername) {
   HKEY hKey;
     
   LONG res = RegCreateKeyExW(HKEY_CURRENT_USER,
-                             L"Software\\TigerVNC\\vncviewer", 0, nullptr,
+                             L"Software\\SncVNC\\vncviewer", 0, nullptr,
                              REG_OPTION_NON_VOLATILE, KEY_ALL_ACCESS, nullptr,
                              &hKey, nullptr);
   if (res != ERROR_SUCCESS)
@@ -608,7 +608,7 @@ std::list<std::string> loadHistoryFromRegKey()
   std::list<std::string> serverHistory;
 
   LONG res = RegOpenKeyExW(HKEY_CURRENT_USER,
-                           L"Software\\TigerVNC\\vncviewer\\history", 0,
+                           L"Software\\SncVNC\\vncviewer\\history", 0,
                            KEY_READ, &hKey);
   if (res != ERROR_SUCCESS) {
     if (res == ERROR_FILE_NOT_FOUND) {
@@ -686,7 +686,7 @@ static char* loadFromReg() {
   HKEY hKey;
 
   LONG res = RegOpenKeyExW(HKEY_CURRENT_USER,
-                           L"Software\\TigerVNC\\vncviewer", 0,
+                           L"Software\\SncVNC\\vncviewer", 0,
                            KEY_READ, &hKey);
   if (res != ERROR_SUCCESS) {
     if (res == ERROR_FILE_NOT_FOUND) {
@@ -746,7 +746,7 @@ void saveViewerParameters(const char *filename, const char *servername) {
     if (configDir == nullptr)
       throw std::runtime_error(_("Could not determine VNC config directory path"));
 
-    snprintf(filepath, sizeof(filepath), "%s/default.tigervnc", configDir);
+    snprintf(filepath, sizeof(filepath), "%s/default.sncvnc", configDir);
   } else {
     snprintf(filepath, sizeof(filepath), "%s", filename);
   }
@@ -824,7 +824,7 @@ char* loadViewerParameters(const char *filename) {
     if (configDir == nullptr)
       throw std::runtime_error(_("Could not determine VNC config directory path"));
 
-    snprintf(filepath, sizeof(filepath), "%s/default.tigervnc", configDir);
+    snprintf(filepath, sizeof(filepath), "%s/default.sncvnc", configDir);
   } else {
     snprintf(filepath, sizeof(filepath), "%s", filename);
   }

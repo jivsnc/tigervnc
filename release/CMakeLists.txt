@@ -13,11 +13,11 @@ if(CMAKE_SIZEOF_VOID_P MATCHES 8)
   set(INST_DEFS -DWIN64)
 endif()
 
-configure_file(tigervnc.iss.in tigervnc.iss)
+configure_file(sncvnc.iss.in sncvnc.iss)
 
 add_custom_command(OUTPUT ${CMAKE_PROJECT_NAME}${INST_SUFFIX}-${VERSION}.exe
-  COMMAND iscc -o. ${INST_DEFS} -F${CMAKE_PROJECT_NAME}${INST_SUFFIX}-${VERSION} tigervnc.iss
-  DEPENDS vncviewer tigervnc.iss)
+  COMMAND iscc -o. ${INST_DEFS} -F${CMAKE_PROJECT_NAME}${INST_SUFFIX}-${VERSION} sncvnc.iss
+  DEPENDS vncviewer sncvnc.iss)
 add_custom_target(installer DEPENDS ${CMAKE_PROJECT_NAME}${INST_SUFFIX}-${VERSION}.exe)
 
 if(BUILD_WINVNC)
@@ -25,7 +25,7 @@ if(BUILD_WINVNC)
 
   add_custom_command(OUTPUT ${CMAKE_PROJECT_NAME}${INST_SUFFIX}-winvnc-${VERSION}.exe
     COMMAND iscc -o. ${INST_DEFS} -F${CMAKE_PROJECT_NAME}${INST_SUFFIX}-winvnc-${VERSION} winvnc.iss
-    DEPENDS winvnc4 wm_hooks vncconfig winvnc.iss)
+    DEPENDS sncvnc wm_hooks vncconfig winvnc.iss)
   add_custom_target(winvnc_installer DEPENDS ${CMAKE_PROJECT_NAME}${INST_SUFFIX}-winvnc-${VERSION}.exe)
 endif()
 

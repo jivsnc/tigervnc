@@ -18,7 +18,7 @@ include(CheckCSourceRuns)
 
 include(CMakeMacroLibtoolFile)
 
-project(tigervnc)
+project(sncvnc)
 set(VERSION 1.16.2)
 
 # The RC version must always be four comma-separated numbers

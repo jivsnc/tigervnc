@@ -36,7 +36,7 @@ char* programName = nullptr;
 
 static void printVersion(FILE *fp)
 {
-  fprintf(fp, "TigerVNC server version %s\n", PACKAGE_VERSION);
+  fprintf(fp, "SncVNC server version %s\n", PACKAGE_VERSION);
 }
 
 static void usage()

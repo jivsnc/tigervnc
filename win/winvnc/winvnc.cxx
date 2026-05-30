@@ -16,7 +16,7 @@
  * USA.
  */
 
-// -=- VNC server 4.0 for Windows (WinVNC4)
+// -=- VNC server 4.0 for Windows (WinVNC)
 
 #ifdef HAVE_CONFIG_H
 #include <config.h>
@@ -45,11 +45,11 @@ using namespace win32;
 
 static LogWriter vlog("main");
 
-const char* rfb::win32::AppName = "TigerVNC Server";
+const char* rfb::win32::AppName = "SncVNC Server";
 
 
 extern bool runAsService;
-static bool runServer = true;
+static bool runServer = false;
 static bool close_console = false;
 
 
@@ -90,9 +90,9 @@ static void programUsage() {
 }
 
 static void MsgBoxOrLog(const char* msg, bool isError=false) {
-  if (close_console) {
+  /*if (close_console) {
     MsgBox(nullptr, msg, (isError ? MB_ICONERROR : MB_ICONINFORMATION) | MB_OK);
-  } else {
+  } else*/ {
     if (isError) {
       try {
         vlog.error("%s", msg);
@@ -170,7 +170,7 @@ static void processParams(int argc, char** argv) {
       } else if (strcasecmp(argv[i], "-service_run") == 0) {
         printf("Run in service mode\n");
         runAsService = true;
-
+        runServer = true;
       } else if (strcasecmp(argv[i], "-register") == 0) {
         printf("Attempting to register service...\n");
         runServer = false;
@@ -179,18 +179,18 @@ static void processParams(int argc, char** argv) {
 
         // Try to clean up earlier services we've had
         try {
-          rfb::win32::unregisterService("WinVNC4");
+          rfb::win32::unregisterService("WinVNC");
         } catch (core::win32_error&) {
           // Do nothing as we might fail simply because there was no
           // service to remove
         }
         try {
-          rfb::win32::unregisterService("TigerVNC Server");
+          rfb::win32::unregisterService(rfb::win32::AppName);
         } catch (core::win32_error&) {
         }
 
         if (rfb::win32::registerService(VNCServerService::Name,
-                                        "TigerVNC Server",
+                                        rfb::win32::AppName,
                                         "Provides remote access to this machine via the VNC/RFB protocol.",
                                         argc-(j+1), &argv[j+1]))
           MsgBoxOrLog("Registered service successfully");

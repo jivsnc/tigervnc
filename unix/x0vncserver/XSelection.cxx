@@ -38,10 +38,10 @@ static core::LogWriter vlog("XSelection");
 XSelection::XSelection(Display* dpy_, XSelectionHandler* handler_)
     : TXWindow(dpy_, 1, 1, nullptr), handler(handler_), announcedSelection(None)
 {
-  probeProperty = XInternAtom(dpy, "TigerVNC_ProbeProperty", False);
-  transferProperty = XInternAtom(dpy, "TigerVNC_TransferProperty", False);
-  timestampProperty = XInternAtom(dpy, "TigerVNC_TimestampProperty", False);
-  toplevel("TigerVNC Clipboard (x0vncserver)");
+  probeProperty = XInternAtom(dpy, "SncVNC_ProbeProperty", False);
+  transferProperty = XInternAtom(dpy, "SncVNC_TransferProperty", False);
+  timestampProperty = XInternAtom(dpy, "SncVNC_TimestampProperty", False);
+  toplevel("SncVNC Clipboard (x0vncserver)");
   addEventMask(PropertyChangeMask); // Required for PropertyNotify events
 }
 
