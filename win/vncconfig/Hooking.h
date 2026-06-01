@@ -18,7 +18,7 @@
 #ifndef WINVNCCONF_HOOKING
 #define WINVNCCONF_HOOKING
 
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKey.h>
 #include <rfb_win32/Dialog.h>
 #include <rfb_win32/SDisplay.h>
 #include <rfb_win32/WMPoller.h>
@@ -30,7 +30,7 @@ namespace rfb {
 
     class HookingPage : public PropSheetPage {
     public:
-      HookingPage(const RegKey& rk)
+      HookingPage(const SettingsKey& rk)
         : PropSheetPage(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDD_HOOKING)), regKey(rk) {}
       void initDialog() override {
         setItemChecked(IDC_USEPOLLING, rfb::win32::SDisplay::updateMethod == 0);
@@ -67,7 +67,7 @@ namespace rfb {
         return true;
       }
     protected:
-      RegKey regKey;
+        const SettingsKey& regKey;
     };
 
   };

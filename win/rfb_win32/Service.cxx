@@ -29,7 +29,7 @@
 #include <rfb_win32/Service.h>
 #include <rfb_win32/MsgWindow.h>
 #include <rfb_win32/ModuleFileName.h>
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKeyFactory.h>
 #include <rfb_win32/Handle.h>
 
 #include <logmessages/messages.h>
@@ -346,10 +346,11 @@ bool rfb::win32::registerService(const char* name,
   ChangeServiceConfig2(handle, SERVICE_CONFIG_DESCRIPTION, &sdesc);
 
   // - Register the event log source
-  RegKey hk, hk2;
 
-  hk2.createKey(HKEY_LOCAL_MACHINE, "SYSTEM\\CurrentControlSet\\Services\\EventLog\\Application");
-  hk.createKey(hk2, name);
+  SettingsKeyOwner hk, hk2;
+
+  hk2->createKey(HKEY_LOCAL_MACHINE, "SYSTEM\\CurrentControlSet\\Services\\EventLog\\Application");
+  hk->createKey(hk2, name);
 
   for (i=strlen(buffer.buf); i>0; i--) {
     if (buffer.buf[i] == '\\') {
@@ -363,8 +364,8 @@ bool rfb::win32::registerService(const char* name,
   dllPath = buffer.buf;
   dllPath += dllFilename;
 
-  hk.setExpandString("EventMessageFile", dllPath.c_str());
-  hk.setInt("TypesSupported", EVENTLOG_ERROR_TYPE | EVENTLOG_INFORMATION_TYPE);
+  hk->setExpandString("EventMessageFile", dllPath.c_str());
+  hk->setInt("TypesSupported", EVENTLOG_ERROR_TYPE | EVENTLOG_INFORMATION_TYPE);
 
   Sleep(500);
 
@@ -385,9 +386,9 @@ bool rfb::win32::unregisterService(const char* name) {
     throw core::win32_error("Unable to remove the service", GetLastError());
 
   // - Register the event log source
-  RegKey hk;
-  hk.openKey(HKEY_LOCAL_MACHINE, "SYSTEM\\CurrentControlSet\\Services\\EventLog\\Application");
-  hk.deleteKey(name);
+  SettingsKeyOwner hk;
+  hk->openKey(HKEY_LOCAL_MACHINE, "SYSTEM\\CurrentControlSet\\Services\\EventLog\\Application");
+  hk->deleteKey(name);
 
   Sleep(500);
 

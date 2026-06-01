@@ -23,7 +23,7 @@
 #define SPI_SETBLOCKSENDINPUTRESETS 0x1027
 #endif
 
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKey.h>
 #include <rfb_win32/Dialog.h>
 #include <rfb/ServerCore.h>
 
@@ -32,7 +32,7 @@ namespace rfb {
 
     class InputsPage : public PropSheetPage {
     public:
-      InputsPage(const RegKey& rk)
+      InputsPage(const SettingsKey& rk)
         : PropSheetPage(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDD_INPUTS)),
           regKey(rk), enableAffectSSaver(true) {}
       void initDialog() override {
@@ -75,7 +75,7 @@ namespace rfb {
         return true;
       }
     protected:
-      RegKey regKey;
+        const SettingsKey& regKey;
       bool enableAffectSSaver;
     };
 

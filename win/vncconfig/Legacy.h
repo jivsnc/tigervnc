@@ -22,7 +22,7 @@
 #include <windows.h>
 #include <lmcons.h>
 #include <vncconfig/resource.h>
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKey.h>
 #include <rfb_win32/Dialog.h>
 #include <rfb_win32/MsgBox.h>
 #include <rfb/ServerCore.h>
@@ -34,7 +34,7 @@ namespace rfb {
 
     class LegacyPage : public PropSheetPage {
     public:
-      LegacyPage(const RegKey& rk, bool userSettings_)
+      LegacyPage(const SettingsKey& rk, bool userSettings_)
         : PropSheetPage(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDD_LEGACY)), regKey(rk), userSettings(userSettings_) {}
       void initDialog() override {
         setItemChecked(IDC_PROTOCOL_3_3, rfb::Server::protocol3_3);
@@ -70,11 +70,11 @@ namespace rfb {
       }
 
       void LoadPrefs();
-      void LoadUserPrefs(const RegKey& key);
+      void LoadUserPrefs(const SettingsKey& key);
 
     protected:
       bool allowProperties;
-      RegKey regKey;
+      const SettingsKey& regKey;
       bool userSettings;
     };
 

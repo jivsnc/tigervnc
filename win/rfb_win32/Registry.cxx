@@ -53,58 +53,10 @@ using namespace rfb::win32;
 static LogWriter vlog("Registry");
 
 
-RegKey::RegKey() : key(nullptr), freeKey(false), valueName(nullptr), valueNameBufLen(0) {}
-
-RegKey::RegKey(const HKEY k) : key(nullptr), freeKey(false), valueName(nullptr), valueNameBufLen(0) {
-  LONG result = RegOpenKeyEx(k, nullptr, 0, KEY_ALL_ACCESS, &key);
-  if (result != ERROR_SUCCESS)
-    throw core::win32_error("RegOpenKeyEx(HKEY)", result);
-  vlog.debug("Duplicated %p to %p", k, key);
-  freeKey = true;
-}
-
-RegKey::RegKey(const RegKey& k) : key(nullptr), freeKey(false), valueName(nullptr), valueNameBufLen(0) {
-  LONG result = RegOpenKeyEx(k.key, nullptr, 0, KEY_ALL_ACCESS, &key);
-  if (result != ERROR_SUCCESS)
-    throw core::win32_error("RegOpenKeyEx(RegKey&)", result);
-  vlog.debug("Duplicated %p to %p", k.key, key);
-  freeKey = true;
-}
+RegKey::RegKey() :  valueName(nullptr), valueNameBufLen(0) {}
 
 RegKey::~RegKey() {
-  close();
   delete [] valueName;
-}
-
-
-void RegKey::setHKEY(HKEY k, bool fK) {
-  vlog.debug("setHKEY(%p,%d)", k, (int)fK);
-  close();
-  freeKey = fK;
-  key = k;
-}
-
-
-bool RegKey::createKey(const RegKey& root, const char* name) {
-  close();
-  LONG result = RegCreateKey(root.key, name, &key);
-  if (result != ERROR_SUCCESS) {
-    vlog.error("RegCreateKey(%p, %s): %lx", root.key, name, result);
-    throw core::win32_error("RegCreateKeyEx", result);
-  }
-  vlog.debug("createKey(%p,%s) = %p", root.key, name, key);
-  freeKey = true;
-  return true;
-}
-
-void RegKey::openKey(const RegKey& root, const char* name, bool readOnly) {
-  close();
-  LONG result = RegOpenKeyEx(root.key, name, 0, readOnly ? KEY_READ : KEY_ALL_ACCESS, &key);
-  if (result != ERROR_SUCCESS)
-    throw core::win32_error("RegOpenKeyEx (open)", result);
-  vlog.debug("openKey(%p,%s,%s) = %p", root.key, name,
-	         readOnly ? "ro" : "rw", key);
-  freeKey = true;
 }
 
 void RegKey::setDACL(const PACL acl, bool inherit) {
@@ -114,14 +66,6 @@ void RegKey::setDACL(const PACL acl, bool inherit) {
     (inherit ? UNPROTECTED_DACL_SECURITY_INFORMATION : PROTECTED_DACL_SECURITY_INFORMATION),
     nullptr, nullptr, acl, nullptr)) != ERROR_SUCCESS)
     throw core::win32_error("RegKey::setDACL failed", result);
-}
-
-void RegKey::close() {
-  if (freeKey) {
-    vlog.debug("RegCloseKey(%p)", key);
-    RegCloseKey(key);
-    key = nullptr;
-  }
 }
 
 void RegKey::deleteKey(const char* name) const {
@@ -141,10 +85,6 @@ void RegKey::awaitChange(bool watchSubTree, DWORD filter, HANDLE event) const {
   if (result != ERROR_SUCCESS)
     throw core::win32_error("RegNotifyChangeKeyValue", result);
 }
-
-
-RegKey::operator HKEY() const {return key;}
-
 
 void RegKey::setExpandString(const char* valname, const char* value) const {
   LONG result = RegSetValueEx(key, valname, 0, REG_EXPAND_SZ, (const BYTE*)value, (strlen(value)+1)*sizeof(char));
@@ -289,20 +229,3 @@ const char* RegKey::getValueName(int i) {
   return valueName;
 }
 
-const char* RegKey::getKeyName(int i) {
-  DWORD maxValueNameLen;
-  LONG result = RegQueryInfoKey(key, nullptr, nullptr, nullptr, nullptr, &maxValueNameLen, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr);
-  if (result != ERROR_SUCCESS)
-    throw core::win32_error("RegQueryInfoKey", result);
-  if (valueNameBufLen < maxValueNameLen + 1) {
-    valueNameBufLen = maxValueNameLen + 1;
-    delete [] valueName;
-    valueName = new char[valueNameBufLen];
-  }
-  DWORD length = valueNameBufLen;
-  result = RegEnumKeyEx(key, i, valueName, &length, nullptr, nullptr, nullptr, nullptr);
-  if (result == ERROR_NO_MORE_ITEMS) return nullptr;
-  if (result != ERROR_SUCCESS)
-    throw core::win32_error("RegEnumKey", result);
-  return valueName;
-}

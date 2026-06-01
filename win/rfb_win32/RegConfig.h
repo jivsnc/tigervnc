@@ -26,7 +26,7 @@
 
 #include <thread>
 
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKey.h>
 #include <rfb_win32/EventManager.h>
 #include <rfb_win32/Handle.h>
 
@@ -52,7 +52,7 @@ namespace rfb {
       void setCallback(Callback* cb) { callback = cb; }
 
       // Read entries from the specified key into the Configuration
-      static void loadRegistryConfig(RegKey& key);
+      static void loadRegistryConfig(SettingsKey& key);
     protected:
       // EventHandler interface and trigger event
       void processEvent(HANDLE event) override;
@@ -60,7 +60,7 @@ namespace rfb {
       EventManager* eventMgr;
       Handle event;
       Callback* callback;
-      RegKey key;
+      SettingsKey* key;
     };
 
     class RegConfigThread {

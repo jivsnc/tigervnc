@@ -18,7 +18,7 @@
 #ifndef WINVNCCONF_SHARING
 #define WINVNCCONF_SHARING
 
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKey.h>
 #include <rfb_win32/Dialog.h>
 #include <rfb/ServerCore.h>
 
@@ -28,7 +28,7 @@ namespace rfb {
 
     class SharingPage : public PropSheetPage {
     public:
-      SharingPage(const RegKey& rk)
+      SharingPage(const SettingsKey& rk)
         : PropSheetPage(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDD_SHARING)), regKey(rk) {}
       void initDialog() override {
         setItemChecked(IDC_DISCONNECT_CLIENTS, rfb::Server::disconnectClients);
@@ -49,7 +49,7 @@ namespace rfb {
        return true;
       }
     protected:
-      RegKey regKey;
+        const SettingsKey& regKey;
     };
 
   };

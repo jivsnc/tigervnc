@@ -29,6 +29,7 @@
 #include <rfb_win32/Dialog.h>
 #include <rfb_win32/RegConfig.h>
 #include <rfb_win32/CurrentUser.h>
+#include <rfb_win32/SettingsKeyFactory.h>
 
 using namespace core;
 using namespace rfb;
@@ -105,8 +106,8 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE /*prev*/, char* /*cmdLine*/, int /*
       */
 
       // Create the required configuration registry key
-      RegKey rootKey;
-      rootKey.createKey(configKey, "Software\\SncVNC\\WinVNC");
+      SettingsKeyOwner rootKey;
+      rootKey->createKey(configKey, "Software\\SncVNC\\WinVNC");
   
       // Override whatever security it already had (NT only)
       bool warnOnChangePassword = false;
@@ -122,7 +123,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE /*prev*/, char* /*cmdLine*/, int /*
         AccessControlList acl(CreateACL(access));
 
         // Set the DACL, and don't allow the key to inherit its parent's DACL
-        rootKey.setDACL(acl, false);
+        rootKey->setDACL(acl, false);
       } catch (core::win32_error& e) {
         // Something weird happens on NT 4.0 SP5 but I can't reproduce it on other
         // NT 4.0 service pack revisions.

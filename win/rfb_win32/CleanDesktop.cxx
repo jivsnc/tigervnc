@@ -31,7 +31,7 @@
 
 #include <rfb_win32/CleanDesktop.h>
 #include <rfb_win32/CurrentUser.h>
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKeyFactory.h>
 
 #include <set>
 
@@ -257,9 +257,9 @@ void CleanDesktop::enableEffects() {
 
       vlog.debug("Restore desktop effects");
 
-      RegKey desktopCfg;
-      desktopCfg.openKey(HKEY_CURRENT_USER, "Control Panel\\Desktop");
-      SysParamsInfo(SPI_SETFONTSMOOTHING, desktopCfg.getInt("FontSmoothing", 0) != 0, nullptr, SPIF_SENDCHANGE);
+      SettingsKeyOwner desktopCfg;
+      desktopCfg->openKey(HKEY_CURRENT_USER, "Control Panel\\Desktop");
+      SysParamsInfo(SPI_SETFONTSMOOTHING, desktopCfg->getInt("FontSmoothing", 0) != 0, nullptr, SPIF_SENDCHANGE);
       if (SysParamsInfo(SPI_SETUIEFFECTS, 0, (void*)(intptr_t)uiEffects, SPIF_SENDCHANGE) == ERROR_CALL_NOT_IMPLEMENTED) {
         SysParamsInfo(SPI_SETCOMBOBOXANIMATION, 0, (void*)(intptr_t)comboBoxAnim, SPIF_SENDCHANGE);
         SysParamsInfo(SPI_SETGRADIENTCAPTIONS, 0, (void*)(intptr_t)gradientCaptions, SPIF_SENDCHANGE);

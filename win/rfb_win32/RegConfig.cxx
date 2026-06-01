@@ -27,6 +27,7 @@
 #include <core/LogWriter.h>
 
 #include <rfb_win32/RegConfig.h>
+#include <rfb_win32/SettingsKeyFactory.h>
 
 //#include <rdr/HexOutStream.h>
 
@@ -39,7 +40,7 @@ static core::LogWriter vlog("RegConfig");
 
 RegConfig::RegConfig(EventManager* em)
   : eventMgr(em), event(CreateEvent(nullptr, TRUE, FALSE, nullptr)),
-    callback(nullptr)
+    callback(nullptr),key(SettingsKeyFactory::GetSetingsKey())
 {
   if (em->addEvent(event, this))
     eventMgr = em;
@@ -48,11 +49,12 @@ RegConfig::RegConfig(EventManager* em)
 RegConfig::~RegConfig() {
   if (eventMgr)
     eventMgr->removeEvent(event);
+  if (key) delete key;
 }
 
 bool RegConfig::setKey(const HKEY rootkey, const char* keyname) {
   try {
-    key.createKey(rootkey, keyname);
+    key->createKey(rootkey, keyname);
     processEvent(event);
     return true;
   } catch (std::exception& e) {
@@ -61,7 +63,7 @@ bool RegConfig::setKey(const HKEY rootkey, const char* keyname) {
   }
 }
 
-void RegConfig::loadRegistryConfig(RegKey& key) {
+void RegConfig::loadRegistryConfig(SettingsKey& key) {
   DWORD i = 0;
   try {
     while (1) {
@@ -82,10 +84,10 @@ void RegConfig::processEvent(HANDLE /*event*/) {
 
   // Reinstate the registry change notifications
   ResetEvent(event);
-  key.awaitChange(true, REG_NOTIFY_CHANGE_NAME | REG_NOTIFY_CHANGE_LAST_SET, event);
+  key->awaitChange(true, REG_NOTIFY_CHANGE_NAME | REG_NOTIFY_CHANGE_LAST_SET, event);
 
   // Load settings
-  loadRegistryConfig(key);
+  loadRegistryConfig(*key);
 
   // Notify the callback, if supplied
   if (callback)

@@ -26,82 +26,62 @@
 
 #include <windows.h>
 #include <rfb_win32/Security.h>
+#include <rfb_win32/SettingsKey.h>
 
 namespace rfb {
 
   namespace win32 {
 
-    class RegKey {
+    class RegKey : public SettingsKey
+    {
     public:
       // No key open
-      RegKey();
-
-      // Duplicate the specified existing key
-      RegKey(const HKEY k);
-      RegKey(const RegKey& k);
+        RegKey();
 
       // Calls close() internally
-      ~RegKey();
+      virtual ~RegKey();
 
-      void setHKEY(HKEY key, bool freeKey);
-    private:
-      RegKey& operator=(const RegKey& k);
-      HKEY& operator=(const HKEY& k);
     public:
-
-      // Returns true if key was created, false if already existed
-      bool createKey(const RegKey& root, const char* name);
-
-      // Opens key if it exists, or raises an exception if not
-      void openKey(const RegKey& root, const char* name, bool readOnly=false);
-
       // Set the (discretionary) access control list for the key
-      void setDACL(const PACL acl, bool inheritFromParent=true);
-
-      // Closes current key, if required
-      void close();
+      void setDACL(const PACL acl, bool inheritFromParent=true) override;
 
       // Delete a subkey/value
-      void deleteKey(const char* name) const;
-      void deleteValue(const char* name) const;
+      void deleteKey(const char* name) const override;
+      void deleteValue(const char* name) const override;
 
 
       // Block waiting for a registry change, OR return immediately and notify the
       // event when there is a change, if specified
-      void awaitChange(bool watchSubTree, DWORD filter, HANDLE event=nullptr) const;
+      void awaitChange(bool watchSubTree, DWORD filter, HANDLE event=nullptr) const override;
 
-      void setExpandString(const char* valname, const char* s) const;
-      void setString(const char* valname, const char* s) const;
-      void setBinary(const char* valname, const void* data, size_t length) const;
-      void setInt(const char* valname, int i) const;
-      void setBool(const char* valname, bool b) const;
+      void setExpandString(const char* valname, const char* s) const override;
+      void setString(const char* valname, const char* s) const override;
+      void setBinary(const char* valname, const void* data, size_t length) const override;
+      void setInt(const char* valname, int i) const override;
+      void setBool(const char* valname, bool b) const override;
 
-      std::string getString(const char* valname) const;
-      std::string getString(const char* valname, const char* def) const;
+      std::string getString(const char* valname) const override;
+      std::string getString(const char* valname, const char* def) const override;
 
-      std::vector<uint8_t> getBinary(const char* valname) const;
-      std::vector<uint8_t> getBinary(const char* valname, const uint8_t* def, size_t deflength) const;
+      std::vector<uint8_t> getBinary(const char* valname) const override;
+      std::vector<uint8_t> getBinary(const char* valname, const uint8_t* def, size_t deflength) const override;
 
-      int getInt(const char* valname) const;
-      int getInt(const char* valname, int def) const;
+      int getInt(const char* valname) const override;
+      int getInt(const char* valname, int def) const override;
 
-      bool getBool(const char* valname) const;
-      bool getBool(const char* valname, bool def) const;
+      bool getBool(const char* valname) const override;
+      bool getBool(const char* valname, bool def) const override;
 
-      std::string getRepresentation(const char* valname) const;
+      std::string getRepresentation(const char* valname) const override;
 
-      bool isValue(const char* valname) const;
+      bool isValue(const char* valname) const override;
 
       // Get the name of value/key number "i"
       // If there are fewer than "i" values then return 0
       // NAME IS OWNED BY RegKey OBJECT!
-      const char* getValueName(int i);
-      const char* getKeyName(int i);
+      const char* getValueName(int i) override;
 
-      operator HKEY() const;
     protected:
-      HKEY key;
-      bool freeKey;
       char* valueName;
       DWORD valueNameBufLen;
     };

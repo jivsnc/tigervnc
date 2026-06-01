@@ -22,6 +22,7 @@
 #include <core/string.h>
 
 #include <rfb_win32/CurrentUser.h>
+#include <rfb_win32/SettingsKeyFactory.h>
 
 using namespace core;
 using namespace rfb;
@@ -51,20 +52,20 @@ void LegacyPage::LoadPrefs()
 
         // Open and read the WinVNC3 registry key
         allowProperties = true;
-        RegKey winvnc3;
+        SettingsKeyOwner winvnc3;
         try {
-          winvnc3.openKey(HKEY_LOCAL_MACHINE, "Software\\ORL\\WinVNC3");
-          int debugMode = winvnc3.getInt("DebugMode", 0);
+          winvnc3->openKey(HKEY_LOCAL_MACHINE, "Software\\ORL\\WinVNC3");
+          int debugMode = winvnc3->getInt("DebugMode", 0);
           const char* debugTarget = nullptr;
           if (debugMode & 2) debugTarget = "file";
           if (debugMode & 4) debugTarget = "stderr";
           if (debugTarget) {
             char logSetting[32];
-            sprintf(logSetting, "*:%s:%d", debugTarget, winvnc3.getInt("DebugLevel", 0));
+            sprintf(logSetting, "*:%s:%d", debugTarget, winvnc3->getInt("DebugLevel", 0));
             regKey.setString("Log", logSetting);
           }
  
-          std::string authHosts = winvnc3.getString("AuthHosts", "");
+          std::string authHosts = winvnc3->getString("AuthHosts", "");
           if (!authHosts.empty()) {
             std::string newHosts;
 
@@ -124,15 +125,15 @@ void LegacyPage::LoadPrefs()
             regKey.setString("Hosts", "+");
           }
 
-          regKey.setBool("LocalHost", winvnc3.getBool("LoopbackOnly", false));
+          regKey.setBool("LocalHost", winvnc3->getBool("LoopbackOnly", false));
           // *** check AllowLoopback?
 
-          if (winvnc3.getBool("AuthRequired", true))
+          if (winvnc3->getBool("AuthRequired", true))
             regKey.setString("SecurityTypes", "VncAuth");
           else
             regKey.setString("SecurityTypes", "None");
 
-          int connectPriority = winvnc3.getInt("ConnectPriority", 0);
+          int connectPriority = winvnc3->getInt("ConnectPriority", 0);
           regKey.setBool("DisconnectClients", connectPriority == 0);
           regKey.setBool("AlwaysShared", connectPriority == 1);
           regKey.setBool("NeverShared", connectPriority == 2);
@@ -143,8 +144,8 @@ void LegacyPage::LoadPrefs()
         // Open the local, default-user settings
         allowProperties = true;
         try {
-          RegKey userKey;
-          userKey.openKey(winvnc3, "Default");
+            SettingsKeyOwner userKey;
+          userKey->openKey(winvnc3, "Default");
           vlog.info("Loading default prefs");
           LoadUserPrefs(userKey);
         } catch(std::exception& e) {
@@ -154,8 +155,8 @@ void LegacyPage::LoadPrefs()
         // Open the local, user-specific settings
         if (userSettings && !username.empty()) {
           try {
-            RegKey userKey;
-            userKey.openKey(winvnc3, username.c_str());
+              SettingsKeyOwner userKey;
+            userKey->openKey(winvnc3, username.c_str());
             vlog.info("Loading local user prefs");
             LoadUserPrefs(userKey);
           } catch(std::exception& e) {
@@ -165,8 +166,8 @@ void LegacyPage::LoadPrefs()
           // Open the user's own settings
           if (allowProperties) {
             try {
-              RegKey userKey;
-              userKey.openKey(HKEY_CURRENT_USER, "Software\\ORL\\WinVNC3");
+                SettingsKeyOwner userKey;
+              userKey->openKey(HKEY_CURRENT_USER, "Software\\ORL\\WinVNC3");
               vlog.info("Loading global user prefs");
               LoadUserPrefs(userKey);
             } catch(std::exception& e) {
@@ -179,7 +180,7 @@ void LegacyPage::LoadPrefs()
         regKey.setBool("DisableOptions", !allowProperties);
       }
 
-      void LegacyPage::LoadUserPrefs(const RegKey& key)
+      void LegacyPage::LoadUserPrefs(const SettingsKey& key)
       {
         regKey.setInt("PortNumber", key.getBool("SocketConnect") ? key.getInt("PortNumber", 5900) : 0);
         if (key.getBool("AutoPortSelect", false)) {

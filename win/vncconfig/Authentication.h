@@ -22,7 +22,7 @@
 #include <commctrl.h>
 
 #include <vncconfig/PasswordDialog.h>
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKey.h>
 #include <rfb_win32/SecurityPage.h>
 #include <rfb_win32/MsgBox.h>
 #include <rfb/ServerCore.h>
@@ -42,7 +42,7 @@ namespace rfb {
 
     class SecPage : public SecurityPage {
     public:
-      SecPage(const RegKey& rk)
+      SecPage(const SettingsKey& rk)
         : SecurityPage(nullptr), regKey(rk) {
         security = new SecurityServer();
       }
@@ -117,7 +117,7 @@ namespace rfb {
         return !password.empty();
       }
 
-      static void verifyVncPassword(const RegKey& regKey) {
+      static void verifyVncPassword(const SettingsKey& regKey) {
         if (!haveVncPassword()) {
           MsgBox(nullptr, "The VNC authentication method is enabled, but no password is specified.\n"
                     "The password dialog will now be shown.", MB_ICONINFORMATION | MB_OK);
@@ -140,7 +140,7 @@ namespace rfb {
       }
 
     protected:
-      RegKey regKey;
+        const SettingsKey& regKey;
       static bool registryInsecure;
     private:
       inline void modifyAuthMethod(int enc_idc, int auth_idc, bool enable)
@@ -148,7 +148,7 @@ namespace rfb {
         setItemChecked(enc_idc, enable);
         setItemChecked(auth_idc, enable);
       }
-      inline bool showFileChooser(const RegKey& /*rk*/,
+      inline bool showFileChooser(const SettingsKey& /*rk*/,
                                   const char* title,
                                   const char* filter,
                                   HWND hwnd)

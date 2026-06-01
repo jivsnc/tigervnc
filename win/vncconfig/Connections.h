@@ -23,7 +23,7 @@
 #include <core/Configuration.h>
 #include <core/string.h>
 
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKey.h>
 #include <rfb_win32/Dialog.h>
 #include <rfb_win32/ModuleFileName.h>
 
@@ -90,8 +90,8 @@ namespace rfb {
 
     class ConnectionsPage : public PropSheetPage {
     public:
-      ConnectionsPage(const RegKey& rk)
-        : PropSheetPage(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDD_CONNECTIONS)), regKey(rk) {}
+      ConnectionsPage(const SettingsKey& rk)
+        : PropSheetPage(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDD_CONNECTIONS)), regKey(rk) { }
       void initDialog() override {
         vlog.debug("Set IDC_PORT %d", (int)port_number);
         setItemInt(IDC_PORT, port_number ? port_number : 5900);
@@ -261,7 +261,7 @@ namespace rfb {
       }
 
     protected:
-      RegKey regKey;
+        const SettingsKey& regKey;
       ConnHostDialog hostDialog;
     };
 

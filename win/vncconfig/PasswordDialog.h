@@ -18,7 +18,7 @@
 #ifndef WINVNCCONF_PASSWORD_DIALOG
 #define WINVNCCONF_PASSWORD_DIALOG
 
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKey.h>
 #include <rfb_win32/Dialog.h>
 
 namespace rfb {
@@ -26,11 +26,11 @@ namespace rfb {
 
     class PasswordDialog : public Dialog {
     public:
-      PasswordDialog(const RegKey& rk, bool registryInsecure_);
+      PasswordDialog(const SettingsKey& rk, bool registryInsecure_);
       bool showDialog(HWND owner=nullptr);
       bool onOk() override;
     protected:
-      const RegKey& regKey;
+      const SettingsKey& regKey;
       bool registryInsecure;
     };
 

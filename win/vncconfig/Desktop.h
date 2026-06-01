@@ -18,7 +18,7 @@
 #ifndef WINVNCCONF_DESKTOP
 #define WINVNCCONF_DESKTOP
 
-#include <rfb_win32/Registry.h>
+#include <rfb_win32/SettingsKey.h>
 #include <rfb_win32/Dialog.h>
 #include <rfb_win32/SDisplay.h>
 
@@ -28,7 +28,7 @@ namespace rfb {
 
     class DesktopPage : public PropSheetPage {
     public:
-      DesktopPage(const RegKey& rk)
+      DesktopPage(const SettingsKey& rk)
         : PropSheetPage(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDD_DESKTOP)), regKey(rk) {}
       void initDialog() override {
         bool disconnectLock = rfb::win32::SDisplay::disconnectAction == "Lock";
@@ -68,7 +68,7 @@ namespace rfb {
         return true;
       }
     protected:
-      RegKey regKey;
+        const SettingsKey& regKey;
     };
 
   };

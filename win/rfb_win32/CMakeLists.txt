@@ -13,6 +13,7 @@ add_library(rfb_win32 STATIC
   MsgWindow.cxx
   RegConfig.cxx
   Registry.cxx
+  Ini.cxx
   SecurityPage.cxx
   SDisplayCorePolling.cxx
   SDisplayCoreWMHooks.cxx

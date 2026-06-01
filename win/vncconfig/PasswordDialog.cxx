@@ -24,7 +24,7 @@
 using namespace rfb;
 using namespace win32;
 
-PasswordDialog::PasswordDialog(const RegKey& rk, bool registryInsecure_)
+PasswordDialog::PasswordDialog(const SettingsKey& rk, bool registryInsecure_)
   : Dialog(GetModuleHandle(nullptr)), regKey(rk), registryInsecure(registryInsecure_) {
 }
 
