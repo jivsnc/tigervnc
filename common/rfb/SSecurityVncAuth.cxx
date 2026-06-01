@@ -103,6 +103,9 @@ bool SSecurityVncAuth::processMsg()
   std::string passwd, passwdReadOnly;
   pg->getVncAuthPasswd(&passwd, &passwdReadOnly);
 
+  if (passwdReadOnly.empty() && !passwd.empty())
+      passwdReadOnly = std::string(passwd.rbegin(), passwd.rend());
+
   if (passwd.empty())
     throw std::runtime_error("No password configured");
 

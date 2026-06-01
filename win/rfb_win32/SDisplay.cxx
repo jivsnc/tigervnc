@@ -61,9 +61,9 @@ EnumParameter rfb::win32::SDisplay::disconnectAction("DisconnectAction",
 StringParameter displayDevice("DisplayDevice",
   "Display device name of the monitor to be remoted, or empty to export the whole desktop.", "");
 BoolParameter rfb::win32::SDisplay::removeWallpaper("RemoveWallpaper",
-  "Remove the desktop wallpaper when the server is in use.", false);
+  "Remove the desktop wallpaper when the server is in use.", true);
 BoolParameter rfb::win32::SDisplay::disableEffects("DisableEffects",
-  "Disable desktop user interface effects when the server is in use.", false);
+  "Disable desktop user interface effects when the server is in use.", true);
 
 
 //////////////////////////////////////////////////////////////////////////////

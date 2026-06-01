@@ -49,7 +49,7 @@ const char* rfb::win32::AppName = "SncVNC Server";
 
 
 extern bool runAsService;
-static bool runServer = false;
+static bool runServer = true;
 static bool close_console = false;
 
 
