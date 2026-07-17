@@ -15,7 +15,7 @@ so that TightVNC could focus on Windows platforms.  TigerVNC supports a variant
 of Tight encoding that is greatly accelerated by the use of the libjpeg-turbo
 JPEG codec.
 
-https://github.com/jivsnc/tigervnc/tree/1.16-branch-snc
+https://github.com/jivsnc/sncvnc/tree/1.16-branch-snc
 
 Legal
 =====
