@@ -1,3 +1,6 @@
+/*
+  Modified by Ivan Jachny (SNC) on 2026-07-17
+*/
 /* Copyright (C) 2002-2005 RealVNC Ltd.  All Rights Reserved.
  * Copyright (C) 2010 Antoine Martin.  All Rights Reserved.
  * Copyright (C) 2010 D. R. Commander.  All Rights Reserved.

@@ -1,3 +1,6 @@
+/*
+  Modified by Ivan Jachny (SNC) on 2026-07-17
+*/
 /* Copyright (C) 2010 TightVNC Team.  All Rights Reserved.
  * Copyright 2021-2023 Pierre Ossman for Cendio AB
  *

@@ -1,3 +1,6 @@
+/*
+  Modified by Ivan Jachny (SNC) on 2026-07-17
+*/
 /* Copyright 2011 Pierre Ossman <ossman@cendio.se> for Cendio AB
  * Copyright 2012 Samuel Mannehed <samuel@cendio.se> for Cendio AB
  * 

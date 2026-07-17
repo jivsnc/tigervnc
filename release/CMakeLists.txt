@@ -1,3 +1,6 @@
+#
+# Modified by Ivan Jachny (SNC) on 2026-07-17
+#
 # This file is included from the top-level CMakeLists.txt.  We just store it
 # here to avoid cluttering up that file.
 

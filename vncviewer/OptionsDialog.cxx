@@ -1,3 +1,6 @@
+/*
+  Modified by Ivan Jachny (SNC) on 2026-07-17
+*/
 /* Copyright 2011-2025 Pierre Ossman <ossman@cendio.se> for Cendio AB
  * 
  * This is free software; you can redistribute it and/or modify

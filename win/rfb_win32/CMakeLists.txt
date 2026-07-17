@@ -1,3 +1,6 @@
+#
+# Modified by Ivan Jachny (SNC) on 2026-07-17
+#
 add_library(rfb_win32 STATIC
   AboutDialog.cxx
   Clipboard.cxx

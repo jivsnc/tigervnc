@@ -1,3 +1,6 @@
+#
+# Modified by Ivan Jachny (SNC) on 2026-07-17
+#
 cmake_minimum_required(VERSION 3.10.0)
 
 project(sncvnc-java Java)

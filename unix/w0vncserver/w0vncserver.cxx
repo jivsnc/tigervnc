@@ -1,3 +1,6 @@
+/*
+  Modified by Ivan Jachny (SNC) on 2026-07-17
+*/
 /* Copyright 2025 Adam Halim for Cendio AB
  *
  * This is free software; you can redistribute it and/or modify

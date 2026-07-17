@@ -1,3 +1,6 @@
+#
+# Modified by Ivan Jachny (SNC) on 2026-07-17
+#
 add_executable(sncvnc WIN32
   buildTime.cxx
   ControlPanel.cxx

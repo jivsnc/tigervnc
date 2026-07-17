@@ -1,3 +1,6 @@
+/*
+  Modified by Ivan Jachny (SNC) on 2026-07-17
+*/
 /* Copyright 2015 Pierre Ossman <ossman@cendio.se> for Cendio AB
  * Copyright (C) 2015 D. R. Commander.  All Rights Reserved.
  *

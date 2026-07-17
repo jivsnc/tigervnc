@@ -1,3 +1,6 @@
+/*
+  Modified by Ivan Jachny (SNC) on 2026-07-17
+*/
 /* 
  * Copyright 2018 Pierre Ossman for Cendio AB
  *    

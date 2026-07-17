@@ -1,3 +1,6 @@
+#
+# Modified by Ivan Jachny (SNC) on 2026-07-17
+#
 add_executable(vncsession vncsession.c)
 target_include_directories(vncsession SYSTEM PRIVATE ${PAM_INCLUDE_DIRS})
 target_include_directories(vncsession SYSTEM PRIVATE ${SELINUX_INCLUDE_DIRS})

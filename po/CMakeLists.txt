@@ -1,3 +1,6 @@
+#
+# Modified by Ivan Jachny (SNC) on 2026-07-17
+#
 # Gettext support - mostly borrowed from the Licq project
 
 file(STRINGS LINGUAS po_FILES)
