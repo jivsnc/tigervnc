@@ -1,4 +1,4 @@
-About TigerVNC
+About SNCVNC
 ==============
 
 Virtual Network Computing (VNC) is a remote display system which allows you to
@@ -8,13 +8,14 @@ remote machine and send only the display from these applications to your local
 machine.  VNC is platform-independent and supports a wide variety of operating
 systems and architectures as both servers and clients.
 
-TigerVNC is a high-speed version of VNC based on the RealVNC 4 and X.org code
+SNCVNC is a high-speed version of VNC based on the TigerVNC code
 bases.  TigerVNC started as a next-generation development effort for TightVNC
 on Unix and Linux platforms, but it split from its parent project in early 2009
 so that TightVNC could focus on Windows platforms.  TigerVNC supports a variant
 of Tight encoding that is greatly accelerated by the use of the libjpeg-turbo
 JPEG codec.
 
+https://github.com/jivsnc/tigervnc/tree/1.16-branch-snc
 
 Legal
 =====
