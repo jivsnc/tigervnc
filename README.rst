@@ -15,8 +15,6 @@ so that TightVNC could focus on Windows platforms.  TigerVNC supports a variant
 of Tight encoding that is greatly accelerated by the use of the libjpeg-turbo
 JPEG codec.
 
-https://github.com/jivsnc/sncvnc/tree/1.16-branch-snc
-
 Legal
 =====
 
@@ -37,6 +35,9 @@ Incomplete and generally out of date copyright list::
         Copyright (C) 2004, 2009-2011 Red Hat, Inc.
         Copyright (C) 2009-2026 TigerVNC team
         All Rights Reserved.
+
+Additional copyright for modifications:
+	Copyright (C) 2026 SNCVNC team
 
 This software is distributed under the GNU General Public Licence as published
 by the Free Software Foundation.  See the file LICENCE.TXT for the conditions

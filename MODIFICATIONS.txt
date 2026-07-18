@@ -1,0 +1,11 @@
+Modified files in this distribution:
+
+- Replaced all application icons and logos with new SNCVNC branding.
+- Updated program name from "TigerVNC" to "SNCVNC" in the user interface.
+- Added the ability to save settings to a file
+- Changed default settings
+
+Source code: https://github.com/jivsnc/sncvnc
+
+Date of modifications: 2026-07-17
+Modifier: SNCVNC Team
